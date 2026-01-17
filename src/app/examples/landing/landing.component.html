@@ -1,0 +1,169 @@
+<div class="wrapper">
+    <div class="page-header">
+        <div class="page-header-image" style="background-image: url('assets/img/bg6.jpg');">
+        </div>
+        <div class="container">
+            <div class="content-center">
+                <h1 class="title">Pemaj Plastic</h1>
+            </div>
+        </div>
+    </div>
+    <div id="rreth-nesh" class="section section-about-us">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-10 ml-auto mr-auto text-center">
+                    <h2 class="title">Rreth Nesh</h2>
+                    <div class="separator separator-primary"></div>
+                    <p class="description" style="font-size: 1.1em; line-height: 1.8; color: #555; max-width: 800px; margin: 0 auto; padding: 20px 0;">
+                        Pemaj Plastic është një kompani e specializuar në prodhimin dhe shitjen e produkteve plastike me cilësi të lartë. 
+                        Me vite përvojë në treg, ne ofrojmë zgjidhje të besueshme dhe inovative për klientët tanë. 
+                        Kompania jonë është e përkushtuar në ofrimin e produkteve plastike që plotësojnë standardet më të larta të cilësisë 
+                        dhe qëndrueshmërisë. Ne kemi një ekip profesionistësh që punojnë me pasion për të siguruar që çdo produkt 
+                        që del nga fabrika jonë të jetë i përsosur dhe i përshtatshëm për nevojat tuaja.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="fakte-rreth-nesh" class="section section-facts">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <h2 class="title" style="font-weight: bold; margin-bottom: 50px;">Fakte Rreth Nesh</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4" *ngFor="let fact of facts; let i = index">
+                    <div class="fact-card" [class.expanded]="expandedIndex === i" (click)="toggleFact(i)">
+                        <div class="fact-card-header">
+                            <h4 class="fact-title">{{ fact.title }}</h4>
+                            <span class="expand-icon" [class.expanded]="expandedIndex === i">+</span>
+                        </div>
+                        <div class="fact-card-content-wrapper" [@expandCollapse]="expandedIndex === i ? 'expanded' : 'collapsed'">
+                            <div class="fact-card-content">
+                                <p class="fact-description">{{ fact.description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="pse-pemaj-plastic" class="section section-why-us">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="why-us-title">Pse Pemaj Plastic?</h2>
+                    <div class="why-us-list">
+                        <div class="why-us-item" *ngFor="let reason of whyUsReasons; let i = index" (click)="toggleWhyUs(i)">
+                            <div class="why-us-item-header">
+                                <span class="why-us-item-text">{{ reason.title }}</span>
+                                <span class="why-us-expand-icon" [class.expanded]="expandedWhyUsIndex === i">+</span>
+                            </div>
+                            <div class="why-us-item-content" [@expandCollapse]="expandedWhyUsIndex === i ? 'expanded' : 'collapsed'">
+                                <p class="why-us-description">{{ reason.description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="why-us-image">
+                        <img src="assets/img/bg6.jpg" alt="Pemaj Plastic">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="produktet" class="section section-products">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <h2 class="title" style="font-weight: bold; margin-bottom: 50px;">Produktet</h2>
+                </div>
+            </div>
+            <div class="products-carousel-wrapper">
+                <div class="products-carousel" 
+                     (wheel)="onWheel($event)" 
+                     (touchstart)="onTouchStart($event)"
+                     (touchmove)="onTouchMove($event)"
+                     (touchend)="onTouchEnd($event)"
+                     #carouselElement>
+                    <div class="products-track" [class.transitioning]="isTransitioning" [style.transform]="'translateX(' + translateX + 'px)'">
+                        <!-- Duplicate cards at the end for infinite loop -->
+                        <div class="product-card" *ngFor="let category of categories; let i = index" (click)="navigateToProduct(category.id)">
+                            <div class="product-card-image">
+                                <img [src]="category.image" [alt]="category.name">
+                            </div>
+                            <div class="product-card-content">
+                                <h4 class="product-card-title">{{ category.name }}</h4>
+                            </div>
+                        </div>
+                        <!-- Original cards -->
+                        <div class="product-card" *ngFor="let category of categories; let i = index" (click)="navigateToProduct(category.id)">
+                            <div class="product-card-image">
+                                <img [src]="category.image" [alt]="category.name">
+                            </div>
+                            <div class="product-card-content">
+                                <h4 class="product-card-title">{{ category.name }}</h4>
+                            </div>
+                        </div>
+                        <!-- Duplicate cards at the beginning for infinite loop -->
+                        <div class="product-card" *ngFor="let category of categories; let i = index" (click)="navigateToProduct(category.id)">
+                            <div class="product-card-image">
+                                <img [src]="category.image" [alt]="category.name">
+                            </div>
+                            <div class="product-card-content">
+                                <h4 class="product-card-title">{{ category.name }}</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-arrow carousel-arrow-left" (click)="previousCategory()" aria-label="Previous">
+                        <span class="arrow-icon">‹</span>
+                    </button>
+                    <button class="carousel-arrow carousel-arrow-right" (click)="nextCategory()" aria-label="Next">
+                        <span class="arrow-icon">›</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="kontakt" class="section section-contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="contact-info">
+                        <h3 class="contact-title">Na Vizitoni</h3>
+                        <div class="contact-details">
+                            <p class="contact-address">Rruga Europa Shkoder</p>
+                            <p class="contact-phone">+355 068 202 6250</p>
+
+                        </div>
+                        <h3 class="contact-title working-hours-title">Orari i Punes</h3>
+                        <div class="working-hours">
+                            <p class="hours-item">
+                                <span class="days">E hene - E Diel</span>
+                                <span class="time">08:00 - 16:30</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d517.5621470274185!2d19.51557794739907!3d42.07632265824566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2s!4v1767738388878!5m2!1sen!2s"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Pemaj Plastic Location">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

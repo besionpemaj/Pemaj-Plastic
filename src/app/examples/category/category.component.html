@@ -1,0 +1,23 @@
+<div class="wrapper">
+    <div class="section section-products-list">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <h2 class="title" style="font-weight: bold; margin-bottom: 50px;">{{ categoryName }}</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-sm-4 col-6" *ngFor="let product of products">
+                    <div class="product-item-card" (click)="navigateToProduct(product.id)">
+                        <div class="product-item-image">
+                            <img [src]="product.image" [alt]="product.name">
+                        </div>
+                        <div class="product-item-content">
+                            <h5 class="product-item-title">{{ product.name }}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
